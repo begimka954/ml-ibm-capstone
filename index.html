@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ML Capstone — Student Reference Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f1b35;
+    --navy2: #1a2d52;
+    --teal: #0d9488;
+    --teal2: #14b8a6;
+    --gold: #f59e0b;
+    --rose: #e11d48;
+    --purple: #7c3aed;
+    --green: #059669;
+    --sky: #e0f2fe;
+    --slate: #475569;
+    --muted: #94a3b8;
+    --offwhite: #f8fafc;
+    --white: #ffffff;
+    --card-border: #e2e8f0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--offwhite);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--offwhite); }
+  ::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 3px; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 6rem 8vw;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 80% 50%, #0d948830 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, #7c3aed20 0%, transparent 60%);
+  }
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal2);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.05;
+    max-width: 900px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero h1 span { color: var(--teal2); }
+  .hero-sub {
+    margin-top: 1.5rem;
+    font-size: 1.15rem;
+    color: #a5b4fc;
+    max-width: 560px;
+    line-height: 1.7;
+    font-weight: 300;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-nav {
+    margin-top: 3rem;
+    display: flex; flex-wrap: wrap; gap: 0.75rem;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .hero-nav a {
+    text-decoration: none;
+    padding: 0.6rem 1.4rem;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    border: 1.5px solid transparent;
+  }
+  .hero-nav a.primary { background: var(--teal); color: white; }
+  .hero-nav a.primary:hover { background: var(--teal2); transform: translateY(-2px); }
+  .hero-nav a.outline { border-color: #ffffff30; color: #cbd5e1; }
+  .hero-nav a.outline:hover { border-color: var(--teal); color: var(--teal2); }
+
+  /* Floating circles */
+  .orb { position: absolute; border-radius: 50%; pointer-events: none; }
+  .orb1 { width: 380px; height: 380px; right: -80px; top: -60px; background: radial-gradient(circle, #0d948818, transparent 70%); border: 1px solid #0d948830; animation: pulse 6s ease-in-out infinite; }
+  .orb2 { width: 220px; height: 220px; right: 180px; bottom: 60px; background: radial-gradient(circle, #f59e0b10, transparent 70%); border: 1px solid #f59e0b20; animation: pulse 8s 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{transform:scale(1);opacity:.6} 50%{transform:scale(1.06);opacity:1} }
+
+  /* ── NAV BAR ── */
+  .topnav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(15,27,53,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #ffffff10;
+    padding: 0 8vw;
+    display: flex; align-items: center; gap: 0;
+    overflow-x: auto;
+  }
+  .topnav a {
+    text-decoration: none;
+    padding: 1rem 1.2rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #94a3b8;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .topnav a:hover, .topnav a.active { color: var(--teal2); border-bottom-color: var(--teal2); }
+  .topnav .logo { font-family: 'Syne', sans-serif; font-weight: 700; color: white; font-size: 0.9rem; margin-right: 2rem; }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 8vw; }
+  section:nth-child(even) { background: white; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.8rem;
+    line-height: 1.15;
+  }
+  .section-desc {
+    font-size: 1rem;
+    color: var(--slate);
+    max-width: 600px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  /* ── CARDS ── */
+  .card-grid { display: grid; gap: 1.5rem; }
+  .card-grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .card-grid-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+
+  .card {
+    background: white;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+  .card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: var(--accent, var(--teal));
+    border-radius: 3px 0 0 3px;
+  }
+  .card h3 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--navy); }
+  .card p { font-size: 0.88rem; color: var(--slate); line-height: 1.65; }
+  .card-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 100px;
+    margin-bottom: 0.7rem;
+    font-weight: 500;
+  }
+
+  /* ── TERM GLOSSARY ── */
+  .glossary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+  .term-card {
+    background: white;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 1.2rem 1.4rem;
+    transition: all 0.2s;
+  }
+  .term-card:hover { border-color: var(--teal); box-shadow: 0 4px 16px rgba(13,148,136,0.08); }
+  .term-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--teal);
+    margin-bottom: 0.4rem;
+  }
+  .term-def { font-size: 0.85rem; color: var(--slate); line-height: 1.6; }
+  .term-usage {
+    margin-top: 0.6rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .term-usage strong { color: var(--gold); font-style: normal; font-size: 0.72rem; font-family: 'DM Mono', monospace; letter-spacing: 0.05em; }
+
+  /* ── CODE BLOCKS ── */
+  .code-block {
+    background: var(--navy);
+    border-radius: 10px;
+    padding: 1.4rem 1.6rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: #e2e8f0;
+    overflow-x: auto;
+    margin: 1rem 0;
+    border: 1px solid #ffffff10;
+  }
+  .code-block .kw { color: #7c3aed; }
+  .code-block .fn { color: #14b8a6; }
+  .code-block .str { color: #f59e0b; }
+  .code-block .cm { color: #475569; font-style: italic; }
+  .code-block .num { color: #e11d48; }
+
+  /* ── PIPELINE FLOW ── */
+  .pipeline {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0;
+    margin: 2rem 0;
+  }
+  .pipeline-step {
+    background: var(--navy);
+    color: white;
+    padding: 0.7rem 1.2rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-align: center;
+    min-width: 100px;
+    position: relative;
+  }
+  .pipeline-step .step-sub { font-size: 0.68rem; color: var(--teal2); margin-top: 0.2rem; font-family: 'DM Mono', monospace; }
+  .pipeline-arrow {
+    color: var(--teal);
+    font-size: 1.2rem;
+    padding: 0 0.4rem;
+    flex-shrink: 0;
+  }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    margin-top: 1.5rem;
+  }
+  .compare-table th {
+    background: var(--navy);
+    color: white;
+    padding: 0.8rem 1rem;
+    text-align: left;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+  .compare-table th:first-child { border-radius: 8px 0 0 0; }
+  .compare-table th:last-child { border-radius: 0 8px 0 0; }
+  .compare-table td { padding: 0.8rem 1rem; border-bottom: 1px solid var(--card-border); color: var(--slate); vertical-align: top; }
+  .compare-table tr:hover td { background: var(--sky); }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .badge {
+    display: inline-block;
+    padding: 0.18rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+  }
+  .badge-teal { background: #ccfbf1; color: #0f766e; }
+  .badge-purple { background: #ede9fe; color: #6d28d9; }
+  .badge-gold { background: #fef3c7; color: #b45309; }
+  .badge-rose { background: #ffe4e6; color: #be123c; }
+  .badge-green { background: #d1fae5; color: #065f46; }
+  .badge-navy { background: #dbeafe; color: #1e40af; }
+
+  /* ── BEST PRACTICES ── */
+  .bp-list { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+  .bp-list li {
+    display: flex; gap: 1rem; align-items: flex-start;
+    background: white; padding: 1rem 1.2rem;
+    border-radius: 8px; border: 1px solid var(--card-border);
+    font-size: 0.88rem; color: var(--slate); line-height: 1.6;
+  }
+  .bp-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .bp-list li strong { color: var(--navy); display: block; font-size: 0.9rem; margin-bottom: 0.2rem; }
+
+  /* ── QUIZ ── */
+  #quiz { background: var(--navy); }
+  #quiz .section-label { color: var(--teal2); }
+  #quiz .section-title { color: white; }
+  #quiz .section-desc { color: #a5b4fc; }
+
+  .quiz-container { max-width: 800px; }
+  .quiz-progress {
+    display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;
+    color: #94a3b8; font-size: 0.82rem; font-family: 'DM Mono', monospace;
+  }
+  .progress-bar { flex: 1; height: 4px; background: #ffffff15; border-radius: 2px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--teal); border-radius: 2px; transition: width 0.4s ease; }
+
+  .question-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 2rem;
+    backdrop-filter: blur(8px);
+  }
+  .q-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--teal2);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.8rem;
+  }
+  .q-text {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+  }
+  .q-code {
+    background: rgba(0,0,0,0.4);
+    border-radius: 8px;
+    padding: 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    color: #e2e8f0;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .options { display: flex; flex-direction: column; gap: 0.75rem; }
+  .option {
+    background: rgba(255,255,255,0.04);
+    border: 1.5px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 0.9rem 1.2rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 0.8rem;
+    user-select: none;
+  }
+  .option:hover:not(.disabled) { background: rgba(13,148,136,0.12); border-color: var(--teal); color: white; }
+  .option.correct { background: rgba(5,150,105,0.2); border-color: var(--green); color: #6ee7b7; }
+  .option.wrong { background: rgba(225,29,72,0.2); border-color: var(--rose); color: #fda4af; }
+  .option.disabled { cursor: default; }
+  .opt-letter {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.72rem;
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+  .option.correct .opt-letter { background: var(--green); color: white; }
+  .option.wrong .opt-letter { background: var(--rose); color: white; }
+
+  .feedback {
+    margin-top: 1rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    display: none;
+  }
+  .feedback.correct { background: rgba(5,150,105,0.15); border: 1px solid rgba(5,150,105,0.3); color: #6ee7b7; }
+  .feedback.wrong { background: rgba(225,29,72,0.15); border: 1px solid rgba(225,29,72,0.3); color: #fda4af; }
+  .feedback.show { display: block; }
+
+  .quiz-controls {
+    margin-top: 1.5rem;
+    display: flex; gap: 1rem; align-items: center; justify-content: space-between;
+  }
+  .btn {
+    padding: 0.65rem 1.5rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .btn-teal { background: var(--teal); color: white; }
+  .btn-teal:hover { background: var(--teal2); transform: translateY(-1px); }
+  .btn-outline { background: transparent; border: 1.5px solid rgba(255,255,255,0.2); color: #94a3b8; }
+  .btn-outline:hover { border-color: var(--teal); color: var(--teal2); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; }
+
+  .score-card {
+    text-align: center;
+    padding: 3rem;
+    display: none;
+  }
+  .score-card.show { display: block; }
+  .score-big {
+    font-family: 'Syne', sans-serif;
+    font-size: 5rem;
+    font-weight: 800;
+    color: var(--teal2);
+    line-height: 1;
+  }
+  .score-label { color: #a5b4fc; font-size: 1rem; margin: 0.5rem 0 2rem; }
+  .score-msg { font-size: 1.1rem; color: white; margin-bottom: 2rem; line-height: 1.6; }
+
+  /* ── WHEN TO USE ── */
+  .decision-tree {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .scenario-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--card-border);
+    transition: all 0.25s;
+  }
+  .scenario-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+  .scenario-header {
+    padding: 1rem 1.2rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: white;
+  }
+  .scenario-body { padding: 1.2rem; }
+  .scenario-body p { font-size: 0.84rem; color: var(--slate); line-height: 1.6; margin-bottom: 0.8rem; }
+  .scenario-answer {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 0.5rem 0.8rem;
+    border-radius: 6px;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  .fade-in { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  /* ── ACCORDION ── */
+  .accordion { border: 1px solid var(--card-border); border-radius: 10px; overflow: hidden; margin-bottom: 0.75rem; }
+  .accordion-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 1.3rem; cursor: pointer;
+    background: white;
+    font-weight: 600; font-size: 0.9rem;
+    color: var(--navy);
+    transition: background 0.2s;
+    user-select: none;
+  }
+  .accordion-header:hover { background: var(--sky); }
+  .accordion-icon { transition: transform 0.3s; font-size: 0.75rem; color: var(--teal); }
+  .accordion-header.open .accordion-icon { transform: rotate(180deg); }
+  .accordion-body { display: none; padding: 1rem 1.3rem 1.2rem; background: #f8fafc; font-size: 0.87rem; color: var(--slate); line-height: 1.7; border-top: 1px solid var(--card-border); }
+  .accordion-body.open { display: block; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    padding: 2.5rem 8vw;
+    text-align: center;
+    font-size: 0.82rem;
+    color: #475569;
+    border-top: 1px solid #ffffff10;
+  }
+  footer a { color: var(--teal2); text-decoration: none; }
+
+  /* ── HIGHLIGHT ── */
+  mark { background: #fef3c7; color: var(--navy); padding: 0 3px; border-radius: 3px; }
+  .highlight-teal { color: var(--teal); font-weight: 600; }
+  .highlight-gold { color: var(--gold); font-weight: 600; }
+  .highlight-rose { color: var(--rose); font-weight: 600; }
+
+  @media (max-width: 640px) {
+    section { padding: 3rem 5vw; }
+    .hero { padding: 4rem 5vw; }
+    .pipeline { flex-direction: column; align-items: flex-start; }
+    .pipeline-arrow { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="hero-tag">IBM ML Capstone — Student Reference Hub</div>
+  <h1>Master the<br><span>Recommender</span><br>System Stack</h1>
+  <p class="hero-sub">All labs, all terms, all best practices — in one place. From EDA to Neural Network embeddings. Study smart, build faster.</p>
+  <nav class="hero-nav">
+    <a href="#overview" class="primary">Start Learning →</a>
+    <a href="#glossary" class="outline">Glossary</a>
+    <a href="#pipelines" class="outline">Pipelines</a>
+    <a href="#bestpractices" class="outline">Best Practices</a>
+    <a href="#quiz" class="outline">Take Quiz</a>
+  </nav>
+</section>
+
+<!-- STICKY NAV -->
+<nav class="topnav">
+  <span class="logo">ML Capstone</span>
+  <a href="#overview">Overview</a>
+  <a href="#eda">EDA</a>
+  <a href="#content-based">Content-Based</a>
+  <a href="#clustering">Clustering</a>
+  <a href="#collab">Collaborative Filtering</a>
+  <a href="#glossary">Glossary</a>
+  <a href="#pipelines">Pipelines</a>
+  <a href="#bestpractices">Best Practices</a>
+  <a href="#when-to-use">When to Use</a>
+  <a href="#quiz">Quiz</a>
+</nav>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="section-label">Overview</div>
+  <div class="section-title">7 Labs. One Goal.</div>
+  <p class="section-desc">Build a personalized course recommender system for AI Training Room — a MOOC platform with 33,901 users, 126 courses, and 233,306 enrollment records.</p>
+
+  <div class="card-grid card-grid-2">
+    <div class="card fade-in" style="--accent:#0d9488">
+      <span class="card-tag" style="background:#ccfbf1;color:#0f766e">Lab 1</span>
+      <h3>Exploratory Data Analysis</h3>
+      <p>Understand course genres (307 courses, 14 genres), user enrollment distribution (mean 6.88 ratings/user), top popular courses, and word cloud patterns.</p>
+    </div>
+    <div class="card fade-in" style="--accent:#7c3aed">
+      <span class="card-tag" style="background:#ede9fe;color:#6d28d9">Lab 2</span>
+      <h3>Content-based: User Profile</h3>
+      <p>Build user profile vectors from course genres using Bag-of-Words. Compute recommendation scores via dot product. Threshold = 10.0. Avg 61.82 recs/user.</p>
+    </div>
+    <div class="card fade-in" style="--accent:#f59e0b">
+      <span class="card-tag" style="background:#fef3c7;color:#b45309">Lab 3</span>
+      <h3>Content-based: Course Similarity</h3>
+      <p>TF-IDF vectors on course titles/descriptions. 307×307 cosine similarity matrix. Threshold = 0.6. Avg 0.987 recs/user (strict precision).</p>
+    </div>
+    <div class="card fade-in" style="--accent:#e11d48">
+      <span class="card-tag" style="background:#ffe4e6;color:#be123c">Lab 4</span>
+      <h3>Clustering-based</h3>
+      <p>StandardScaler → PCA (9 components, >90% variance) → K-Means (K=5 via elbow method). Recommend courses popular within user's cluster. Avg 36.59 recs/user.</p>
+    </div>
+    <div class="card fade-in" style="--accent:#2563eb">
+      <span class="card-tag" style="background:#dbeafe;color:#1e40af">Lab 5</span>
+      <h3>Collaborative Filtering: KNN</h3>
+      <p>KNNBasic with cosine similarity (scikit-surprise). 31,335 users × 123 items. RMSE = 0.2063. 25× better than MSD baseline (0.9833).</p>
+    </div>
+    <div class="card fade-in" style="--accent:#7c3aed">
+      <span class="card-tag" style="background:#ede9fe;color:#6d28d9">Lab 6</span>
+      <h3>Collaborative Filtering: NMF</h3>
+      <p>Non-negative Matrix Factorization (scikit-surprise). 31,344 users × 122 items. 50 epochs. RMSE = 0.2048. Interpretable latent factors.</p>
+    </div>
+    <div class="card fade-in" style="--accent:#059669">
+      <span class="card-tag" style="background:#d1fae5;color:#065f46">Lab 7</span>
+      <h3>Neural Network Embedding</h3>
+      <p>TensorFlow 2.7. User + course embedding layers (dim=16). Dot product → Sigmoid → BCE loss. 10 epochs. <strong>Best RMSE = 0.1534</strong>. 542K parameters.</p>
+    </div>
+    <div class="card fade-in" style="--accent:#0f1b35">
+      <span class="card-tag" style="background:#e2e8f0;color:#334155">Dataset</span>
+      <h3>Key Dataset Facts</h3>
+      <p>33,901 total users · 126 course items · 233,306 enrollment records · 307 courses in metadata · 14 genres · BackendDev leads (78 courses) · Top course: python for data science (14,936 enrollments).</p>
+    </div>
+  </div>
+</section>
+
+<!-- EDA -->
+<section id="eda" style="background:white">
+  <div class="section-label">Lab 1</div>
+  <div class="section-title">Exploratory Data Analysis</div>
+  <p class="section-desc">Understand your data before building any model. EDA reveals patterns, distributions, and data quality issues.</p>
+
+  <div class="card-grid card-grid-3 fade-in">
+    <div class="card" style="--accent:#0d9488">
+      <span class="card-tag" style="background:#ccfbf1;color:#0f766e">Genre Analysis</span>
+      <h3>Course Genre Distribution</h3>
+      <p>14 genres found. <strong>BackendDev (78), MachineLearning (69), Database (60)</strong> are the top 3. Chatbot & Blockchain each have only 4 courses — a long tail.</p>
+      <div class="code-block" style="margin-top:0.8rem;font-size:0.75rem">
+        <span class="cm"># Count courses per genre</span><br>
+        genre_cols = df.columns[<span class="num">2</span>:]<br>
+        counts = df[genre_cols].<span class="fn">sum</span>().<span class="fn">sort_values</span>(ascending=<span class="kw">False</span>)
+      </div>
+    </div>
+    <div class="card" style="--accent:#7c3aed">
+      <span class="card-tag" style="background:#ede9fe;color:#6d28d9">Enrollment Stats</span>
+      <h3>User Engagement</h3>
+      <p>233,306 total records · 33,901 unique users · Mean 6.88 ratings/user · Median 6 · Max 61 · <strong>Heavy right-skew</strong> → most users have few interactions (cold-start challenge).</p>
+    </div>
+    <div class="card" style="--accent:#f59e0b">
+      <span class="card-tag" style="background:#fef3c7;color:#b45309">Top Courses</span>
+      <h3>Top 20 Most Popular</h3>
+      <p>Top 20 courses account for <strong>63.3%</strong> of all enrollments. #1: python for data science (14,936). #2: intro to data science (14,477). #3: big data 101 (13,291).</p>
+    </div>
+  </div>
+
+  <div class="fade-in" style="margin-top:2rem">
+    <h3 style="font-family:'Syne',sans-serif;margin-bottom:1rem;color:var(--navy)">Key EDA Code Patterns</h3>
+    <div class="code-block">
+<span class="cm"># Word cloud from course titles</span><br>
+all_titles = <span class="str">' '</span>.<span class="fn">join</span>(df[<span class="str">'TITLE'</span>].<span class="fn">tolist</span>())<br>
+wordcloud = <span class="fn">WordCloud</span>(width=<span class="num">800</span>, height=<span class="num">400</span>).<span class="fn">generate</span>(all_titles)<br><br>
+<span class="cm"># Histogram of enrollment distribution</span><br>
+user_counts = ratings.<span class="fn">groupby</span>(<span class="str">'user'</span>)[<span class="str">'rating'</span>].<span class="fn">count</span>()<br>
+user_counts.<span class="fn">hist</span>(bins=<span class="num">40</span>, figsize=(<span class="num">10</span>,<span class="num">6</span>))<br><br>
+<span class="cm"># Top 20 courses by enrollment</span><br>
+top20 = ratings.<span class="fn">groupby</span>(<span class="str">'item'</span>)[<span class="str">'rating'</span>].<span class="fn">count</span>()<br>
+         .<span class="fn">sort_values</span>(ascending=<span class="kw">False</span>).<span class="fn">head</span>(<span class="num">20</span>)
+    </div>
+  </div>
+</section>
+
+<!-- CONTENT-BASED -->
+<section id="content-based">
+  <div class="section-label">Labs 2 & 3</div>
+  <div class="section-title">Content-based Recommender Systems</div>
+  <p class="section-desc">Recommend courses based on content features — either user genre preferences or course-to-course textual similarity.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:2rem" class="fade-in">
+    <div>
+      <h3 style="font-family:'Syne',sans-serif;margin-bottom:0.8rem;color:var(--navy)">Lab 2: User Profile Approach</h3>
+      <div class="pipeline">
+        <div class="pipeline-step">Raw Data<div class="step-sub">ratings + genres</div></div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step">User Profile<div class="step-sub">genre count matrix</div></div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step">Dot Product<div class="step-sub">profile × genre</div></div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step">Filter & Rank<div class="step-sub">score ≥ 10.0</div></div>
+      </div>
+      <div class="code-block">
+<span class="cm"># Build user profile matrix</span><br>
+<span class="cm"># user_ratings: users × courses matrix</span><br>
+<span class="cm"># course_genres: courses × genres matrix</span><br>
+user_profile = user_ratings.<span class="fn">dot</span>(course_genres)<br><br>
+<span class="cm"># Recommendation score: profile × all courses</span><br>
+rec_scores = user_profile.<span class="fn">dot</span>(course_genres.T)<br><br>
+<span class="cm"># Filter out already-enrolled courses</span><br>
+unknown = [c <span class="kw">for</span> c <span class="kw">in</span> all_courses<br>
+           <span class="kw">if</span> c <span class="kw">not in</span> enrolled]
+      </div>
+    </div>
+    <div>
+      <h3 style="font-family:'Syne',sans-serif;margin-bottom:0.8rem;color:var(--navy)">Lab 3: Course Similarity Approach</h3>
+      <div class="pipeline">
+        <div class="pipeline-step">Tokenize<div class="step-sub">lemmatize</div></div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step">TF-IDF<div class="step-sub">term vectors</div></div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step">Cosine Sim<div class="step-sub">307×307 matrix</div></div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step">Threshold<div class="step-sub">sim ≥ 0.6</div></div>
+      </div>
+      <div class="code-block">
+<span class="cm"># TF-IDF vectorization</span><br>
+<span class="kw">from</span> sklearn.feature_extraction.text <span class="kw">import</span> TfidfVectorizer<br>
+tfidf = <span class="fn">TfidfVectorizer</span>(stop_words=<span class="str">'english'</span>)<br>
+tfidf_matrix = tfidf.<span class="fn">fit_transform</span>(descriptions)<br><br>
+<span class="cm"># Cosine similarity matrix</span><br>
+<span class="kw">from</span> sklearn.metrics.pairwise <span class="kw">import</span> cosine_similarity<br>
+sim_matrix = <span class="fn">cosine_similarity</span>(tfidf_matrix)<br><br>
+<span class="cm"># sim_matrix[200][158] = 0.6626</span><br>
+<span class="cm"># ML with R vs ML with Python</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="fade-in">
+    <h3 style="font-family:'Syne',sans-serif;margin-bottom:1rem;color:var(--navy)">Key Concept: What Does the User Profile Matrix Represent?</h3>
+    <table class="compare-table">
+      <tr><th>Element</th><th>Represents</th><th>Dimensions</th><th>How Computed</th></tr>
+      <tr><td><strong>Each row</strong></td><td>User profile vector — the user's genre interest profile</td><td>1 × 14 (genres)</td><td>Sum of genre vectors for all enrolled courses</td></tr>
+      <tr><td><strong>Each column</strong></td><td>A course genre (e.g., MachineLearning, Python…)</td><td>—</td><td>Predefined 14 genre categories</td></tr>
+      <tr><td><strong>Each cell value</strong></td><td>How many times user interacted with that genre</td><td>Integer count</td><td>Dot product: user_ratings × course_genres</td></tr>
+      <tr><td><strong>Rec score cell</strong></td><td>Course recommendation score for a given user</td><td>Scalar</td><td>Dot product: user_profile × course_genre_vector</td></tr>
+      <tr><td><strong>Diagonal of sim matrix</strong></td><td>Self-similarity = always 1.0</td><td>—</td><td>cosine_similarity(course, itself) = 1</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- CLUSTERING -->
+<section id="clustering" style="background:white">
+  <div class="section-label">Lab 4</div>
+  <div class="section-title">Clustering-based Recommender</div>
+  <p class="section-desc">Group users by genre preference profiles using K-Means + PCA, then recommend courses popular within each cluster.</p>
+
+  <div class="fade-in">
+    <div class="pipeline" style="flex-wrap:wrap;gap:0.5rem">
+      <div class="pipeline-step" style="background:#1b2a6b">User Profiles<div class="step-sub">14 genre features</div></div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step" style="background:#1e3a8a">StandardScaler<div class="step-sub">mean=0, std=1</div></div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step" style="background:#7c3aed">PCA<div class="step-sub">9 components</div></div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step" style="background:#e11d48">K-Means<div class="step-sub">K=5, elbow</div></div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step" style="background:#0d9488">Recommend<div class="step-sub">cluster-popular</div></div>
+    </div>
+  </div>
+
+  <div class="card-grid card-grid-3" style="margin-top:2rem">
+    <div class="card fade-in" style="--accent:#e11d48">
+      <h3>Why StandardScaler?</h3>
+      <p>Genre count features have very different scales (BackendDev up to 78, Blockchain as low as 0). Scaling ensures each feature contributes equally to distance calculations in K-Means.</p>
+    </div>
+    <div class="card fade-in" style="--accent:#7c3aed">
+      <h3>Why PCA?</h3>
+      <p>Reduces 14 features to <strong>9 principal components</strong> that explain >90% of variance. Removes noise from sparse genre counts, improves cluster cohesion, and speeds up K-Means.</p>
+    </div>
+    <div class="card fade-in" style="--accent:#f59e0b">
+      <h3>Why K=5?</h3>
+      <p>The <strong>elbow method</strong> plots inertia (within-cluster sum of squares) vs. K. The "elbow" at K=5 means adding more clusters gives diminishing returns.</p>
+    </div>
+  </div>
+
+  <div class="fade-in" style="margin-top:2rem">
+    <div class="code-block">
+<span class="cm"># 1. Scale features</span><br>
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> StandardScaler<br>
+scaler = <span class="fn">StandardScaler</span>()<br>
+X_scaled = scaler.<span class="fn">fit_transform</span>(user_genre_matrix)<br><br>
+<span class="cm"># 2. PCA — find optimal n_components (>90% variance)</span><br>
+<span class="kw">from</span> sklearn.decomposition <span class="kw">import</span> PCA<br>
+pca = <span class="fn">PCA</span>(n_components=<span class="num">0.9</span>)  <span class="cm"># auto: 9 components</span><br>
+X_pca = pca.<span class="fn">fit_transform</span>(X_scaled)<br><br>
+<span class="cm"># 3. Elbow method for optimal K</span><br>
+inertias = []<br>
+<span class="kw">for</span> k <span class="kw">in</span> <span class="fn">range</span>(<span class="num">2</span>, <span class="num">20</span>):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;km = <span class="fn">KMeans</span>(n_clusters=k, random_state=<span class="num">42</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;km.<span class="fn">fit</span>(X_pca)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;inertias.<span class="fn">append</span>(km.inertia_)<br><br>
+<span class="cm"># 4. Cluster sizes: {4:13608, 1:9475, 0:5400, 3:4149, 2:1269}</span>
+    </div>
+
+    <div style="margin-top:1.5rem">
+      <h3 style="font-family:'Syne',sans-serif;margin-bottom:0.8rem">Cluster Distribution (K=5)</h3>
+      <table class="compare-table">
+        <tr><th>Cluster</th><th>Size</th><th>Profile Type</th><th>Recommendation Source</th></tr>
+        <tr><td>Cluster 4</td><td><span class="badge badge-teal">13,608</span> — largest</td><td>General learners</td><td>Most popular courses across cluster</td></tr>
+        <tr><td>Cluster 1</td><td><span class="badge badge-navy">9,475</span></td><td>Mixed interest</td><td>Cluster-popular courses</td></tr>
+        <tr><td>Cluster 0</td><td><span class="badge badge-gold">5,400</span></td><td>Tech focused</td><td>Cluster-popular courses</td></tr>
+        <tr><td>Cluster 3</td><td><span class="badge badge-rose">4,149</span></td><td>Data focused</td><td>Cluster-popular courses</td></tr>
+        <tr><td>Cluster 2</td><td><span class="badge badge-purple">1,269</span> — smallest</td><td>Highly specialized</td><td>Niche cluster-popular courses</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- COLLABORATIVE FILTERING -->
+<section id="collab">
+  <div class="section-label">Labs 5, 6 & 7</div>
+  <div class="section-title">Collaborative Filtering</div>
+  <p class="section-desc">Learn from user-item interaction patterns. No content features needed — just the rating matrix.</p>
+
+  <div class="card-grid card-grid-3 fade-in">
+    <div class="card" style="--accent:#2563eb">
+      <span class="card-tag badge-navy">KNN — Lab 5</span>
+      <h3>K-Nearest Neighbors</h3>
+      <p><strong>Library:</strong> scikit-surprise (KNNBasic)<br>
+      <strong>Similarity:</strong> Cosine (not MSD!)<br>
+      <strong>Train set:</strong> 31,335 users × 123 items<br>
+      <strong>RMSE:</strong> 0.2063<br>
+      <strong>Key method:</strong> <code>algo.fit(trainset)</code></p>
+    </div>
+    <div class="card" style="--accent:#7c3aed">
+      <span class="card-tag badge-purple">NMF — Lab 6</span>
+      <h3>Non-negative Matrix Factorization</h3>
+      <p><strong>Library:</strong> scikit-surprise (NMF)<br>
+      <strong>Epochs:</strong> 50<br>
+      <strong>Train set:</strong> 31,344 users × 122 items<br>
+      <strong>RMSE:</strong> 0.2048<br>
+      <strong>Output:</strong> W (users) × H (courses) matrices</p>
+    </div>
+    <div class="card" style="--accent:#059669">
+      <span class="card-tag badge-green">Neural Net — Lab 7 ★ Best</span>
+      <h3>Embedding-based Neural Network</h3>
+      <p><strong>Library:</strong> TensorFlow 2.7<br>
+      <strong>Embedding dim:</strong> 16 for users & courses<br>
+      <strong>Epochs:</strong> 10<br>
+      <strong>RMSE:</strong> 0.1534 — best of all<br>
+      <strong>Params:</strong> ~542K</p>
+    </div>
+  </div>
+
+  <div style="margin-top:2.5rem" class="fade-in">
+    <h3 style="font-family:'Syne',sans-serif;margin-bottom:1rem">NMF Dimensions Explained</h3>
+    <table class="compare-table">
+      <tr><th>Matrix</th><th>Dimensions</th><th>Represents</th><th>Example (10000×500, k=37)</th></tr>
+      <tr><td><strong>A (input)</strong></td><td>m × n</td><td>User-item rating matrix</td><td>10,000 × 500</td></tr>
+      <tr><td><strong>U (user matrix)</strong></td><td>m × k</td><td>User latent factor vectors</td><td><span class="badge badge-teal">10,000 × 37</span></td></tr>
+      <tr><td><strong>I (item matrix)</strong></td><td>k × n</td><td>Item latent factor vectors</td><td><span class="badge badge-purple">37 × 500</span></td></tr>
+      <tr><td><strong>Reconstruction</strong></td><td>m × n</td><td>Predicted ratings Â = U × I</td><td>10,000 × 500</td></tr>
+    </table>
+
+    <div class="code-block" style="margin-top:1.5rem">
+<span class="cm"># scikit-surprise KNN setup</span><br>
+<span class="kw">from</span> surprise <span class="kw">import</span> KNNBasic, Dataset, Reader<br>
+<span class="kw">from</span> surprise.model_selection <span class="kw">import</span> train_test_split<br><br>
+reader = <span class="fn">Reader</span>(rating_scale=(<span class="num">2</span>,<span class="num">3</span>))<br>
+data = Dataset.<span class="fn">load_from_df</span>(ratings[[<span class="str">'user'</span>,<span class="str">'item'</span>,<span class="str">'rating'</span>]], reader)<br>
+trainset, testset = <span class="fn">train_test_split</span>(data, test_size=<span class="num">0.25</span>)<br><br>
+sim_options = {<span class="str">'name'</span>: <span class="str">'cosine'</span>, <span class="str">'user_based'</span>: <span class="kw">True</span>}<br>
+algo = <span class="fn">KNNBasic</span>(sim_options=sim_options)<br>
+algo.<span class="fn">fit</span>(trainset)  <span class="cm"># ← correct method (not train()!)</span><br><br>
+<span class="cm"># Evaluate</span><br>
+<span class="kw">from</span> surprise <span class="kw">import</span> accuracy<br>
+predictions = algo.<span class="fn">test</span>(testset)<br>
+accuracy.<span class="fn">rmse</span>(predictions)  <span class="cm"># → 0.2063</span>
+    </div>
+  </div>
+
+  <div style="margin-top:2rem" class="fade-in">
+    <h3 style="font-family:'Syne',sans-serif;margin-bottom:1rem">Neural Network Architecture</h3>
+    <div class="code-block">
+<span class="cm"># RecommenderNet: embedding-based CF</span><br>
+user_input = Input(shape=(<span class="num">1</span>,))<br>
+item_input = Input(shape=(<span class="num">1</span>,))<br><br>
+user_emb = Embedding(n_users, <span class="num">16</span>)(user_input)  <span class="cm"># 33901 × 16</span><br>
+item_emb = Embedding(n_items, <span class="num">16</span>)(item_input)  <span class="cm"># 126 × 16</span><br><br>
+user_vec = Flatten()(user_emb)<br>
+item_vec = Flatten()(item_emb)<br><br>
+dot = Dot(axes=<span class="num">1</span>)([user_vec, item_vec])  <span class="cm"># interaction score</span><br>
+output = Dense(<span class="num">1</span>, activation=<span class="str">'sigmoid'</span>)(dot)  <span class="cm"># 0–1 probability</span><br><br>
+model.<span class="fn">compile</span>(loss=<span class="str">'binary_crossentropy'</span>,<br>
+             metrics=[<span class="str">'RootMeanSquaredError'</span>])<br>
+<span class="cm"># Test RMSE after 10 epochs: 0.1534</span>
+    </div>
+  </div>
+</section>
+
+<!-- GLOSSARY -->
+<section id="glossary" style="background:white">
+  <div class="section-label">Reference</div>
+  <div class="section-title">Complete Glossary</div>
+  <p class="section-desc">Every term you'll encounter — with definitions, usage context, and which lab it appears in.</p>
+
+  <div class="glossary-grid fade-in">
+
+    <div class="term-card">
+      <div class="term-name">Bag of Words (BoW)</div>
+      <div class="term-def">A text representation that counts word occurrences in a document, ignoring order. Used to create feature vectors from course titles/descriptions.</div>
+      <div class="term-usage"><strong>Lab 2 & 3</strong> · Used for genre vectors and TF-IDF base</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">TF-IDF</div>
+      <div class="term-def">Term Frequency-Inverse Document Frequency. Weights words by how often they appear in a document vs. across all documents. Rare words in specific courses get higher weight.</div>
+      <div class="term-usage"><strong>Lab 3</strong> · TfidfVectorizer(stop_words='english')</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">Cosine Similarity</div>
+      <div class="term-def">Measures the angle between two vectors. Returns 1.0 for identical vectors, 0 for orthogonal. Always 1.0 on the diagonal of a self-similarity matrix.</div>
+      <div class="term-usage"><strong>Lab 3, 5</strong> · cosine_similarity(), KNNBasic sim_options</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">User Profile Vector</div>
+      <div class="term-def">A 14-dimensional vector representing a user's cumulative interest in each course genre. Computed as: user_ratings.dot(course_genres). Each row = one user.</div>
+      <div class="term-usage"><strong>Lab 2</strong> · Each row = user profile vector (genre counts)</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">Course Genre Vector</div>
+      <div class="term-def">A binary/count vector indicating which genres a course belongs to across 14 categories (Database, Python, MachineLearning, etc.).</div>
+      <div class="term-usage"><strong>Lab 2</strong> · Columns of the course genre matrix</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">Recommendation Score</div>
+      <div class="term-def">The dot product of a user's profile vector and a course's genre vector. Represents how well a course aligns with the user's interests. Filtered by threshold (≥10.0).</div>
+      <div class="term-usage"><strong>Lab 2</strong> · rec_score = user_profile.dot(course_genres.T)</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">pivot()</div>
+      <div class="term-def">Pandas method that converts long/vertical format data (user, item, rating columns) into a wide sparse matrix (users as rows, items as columns). Essential for CF models.</div>
+      <div class="term-usage"><strong>Labs 5, 6</strong> · ratings.pivot(index='user', columns='item', values='rating')</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">fillna()</div>
+      <div class="term-def">Fills missing values in a DataFrame. In recommender systems, missing ratings (NaN) are typically filled with 0 to indicate no interaction.</div>
+      <div class="term-usage"><strong>Labs 5, 6</strong> · pivot_df.fillna(0) after pivot</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">StandardScaler</div>
+      <div class="term-def">Normalizes features to mean=0, standard deviation=1. Must be applied before PCA and K-Means to prevent large-scale features from dominating distance calculations.</div>
+      <div class="term-usage"><strong>Lab 4</strong> · scaler.fit_transform(user_genre_matrix)</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">PCA (Principal Component Analysis)</div>
+      <div class="term-def">Dimensionality reduction technique. Projects data onto axes of maximum variance. Optimal n_components found when cumulative explained variance >90%.</div>
+      <div class="term-usage"><strong>Lab 4</strong> · PCA(n_components=0.9) → 9 components for this dataset</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">K-Means Clustering</div>
+      <div class="term-def">Partitions data into K clusters by minimizing within-cluster variance. Optimal K found via elbow method on inertia plot. Applied to PCA-reduced user profiles.</div>
+      <div class="term-usage"><strong>Lab 4</strong> · KMeans(n_clusters=5).fit(X_pca) → K=5 optimal</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">Elbow Method</div>
+      <div class="term-def">Technique for finding optimal K in K-Means. Plot inertia vs. K; the "elbow" where adding K gives diminishing returns indicates the optimal value. For this dataset: K=5 (range 0–10).</div>
+      <div class="term-usage"><strong>Lab 4</strong> · Plot inertias for k in range(2,20)</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">Inertia</div>
+      <div class="term-def">The sum of squared distances from each point to its assigned cluster center. Lower inertia = tighter clusters. Used in the elbow method to determine optimal K.</div>
+      <div class="term-usage"><strong>Lab 4</strong> · km.inertia_ after fitting K-Means</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">Collaborative Filtering (CF)</div>
+      <div class="term-def">Recommends items based on patterns in user-item interaction data — no content features needed. "Users who liked X also liked Y." Includes KNN, NMF, and Neural Net approaches.</div>
+      <div class="term-usage"><strong>Labs 5, 6, 7</strong> · Uses user-item rating matrix</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">KNNBasic (scikit-surprise)</div>
+      <div class="term-def">K-Nearest Neighbors for CF using the Surprise library. Finds K most similar users/items using a similarity metric (cosine recommended). Trained via .fit(trainset).</div>
+      <div class="term-usage"><strong>Lab 5</strong> · KNNBasic(sim_options={'name':'cosine'}).fit(trainset)</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">Surprise Library</div>
+      <div class="term-def">Python scikit library specifically built for recommender systems. Provides KNNBasic, NMF, SVD algorithms + evaluation utilities. Install: pip install scikit-surprise==1.1.1</div>
+      <div class="term-usage"><strong>Labs 5, 6</strong> · from surprise import KNNBasic, NMF, Dataset, Reader</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">NMF (Non-negative Matrix Factorization)</div>
+      <div class="term-def">Decomposes rating matrix A (m×n) into U (m×k) user factors and I (k×n) item factors where all values ≥ 0. Reconstruction: Â ≈ U × I. RMSE = 0.2048.</div>
+      <div class="term-usage"><strong>Lab 6</strong> · NMF model in Surprise; 50 epochs, RMSE=0.2048</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">Latent Features / Factors</div>
+      <div class="term-def">Hidden dimensions learned by NMF/neural networks that represent abstract user interests and course attributes (e.g., "ML enthusiast", "cloud developer"). Dimension k=37 in NMF theory.</div>
+      <div class="term-usage"><strong>Labs 6, 7</strong> · k in NMF; embedding_dim=16 in Neural Net</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">Embedding Layer</div>
+      <div class="term-def">A neural network layer that transforms a one-hot encoded vector (sparse, high-dim) into a dense, low-dimensional vector (embedding vector). Learns meaningful representations during training.</div>
+      <div class="term-usage"><strong>Lab 7</strong> · Embedding(n_users, 16) — maps user ID to 16-dim vector</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">One-hot Encoding</div>
+      <div class="term-def">Represents a categorical variable as a binary vector with a single 1 at the category's index, all others 0. Input to embedding layers. LabelEncoder() converts categories to integer indices first.</div>
+      <div class="term-usage"><strong>Lab 7, Regression/Classification labs</strong> · LabelEncoder().fit_transform()</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">LabelEncoder</div>
+      <div class="term-def">Converts categorical labels to integer indices (0, 1, 2…). fit_transform() returns encoded labels. Used before embedding layers to create index inputs.</div>
+      <div class="term-usage"><strong>Classification lab</strong> · Input: Rating mode values → Output: Encoded integer labels</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">Dot Product (Vectors)</div>
+      <div class="term-def">Multiplies corresponding elements of two vectors and sums the result. Used for: (1) computing user profile vectors, (2) recommendation scores, (3) neural net similarity between embeddings.</div>
+      <div class="term-usage"><strong>Labs 2, 7</strong> · user_profile.dot(genre_matrix), Dot(axes=1)([u,v])</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">RMSE (Root Mean Squared Error)</div>
+      <div class="term-def">sqrt(mean((predicted - actual)²)). Lower is better. Used to evaluate CF models. KNN=0.2063, NMF=0.2048, Neural Net=0.1534 (best). MSD baseline=0.9833.</div>
+      <div class="term-usage"><strong>Labs 5, 6, 7</strong> · accuracy.rmse(predictions)</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">Cold Start Problem</div>
+      <div class="term-def">When a user has very few or no interactions, collaborative filtering fails to find similar users. The heavy right-skew in this dataset (mean 6.88 ratings/user) makes cold start a key challenge.</div>
+      <div class="term-usage"><strong>EDA → Lab 2</strong> · Content-based with user profiles handles cold start better</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">Interaction Feature Vector</div>
+      <div class="term-def">The combined feature representation from aggregating user and item embedding vectors (via add, multiply, or concatenate). Used as input to regression/classification models in advanced labs.</div>
+      <div class="term-usage"><strong>Regression lab</strong> · Aggregate user_emb + item_emb → feed to model</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">Feature Aggregation Methods</div>
+      <div class="term-def">Ways to combine two feature vectors: (1) Element-wise addition, (2) Element-wise multiplication, (3) Element-wise max/min, (4) Concatenation. All are valid — choice affects model behavior.</div>
+      <div class="term-usage"><strong>Advanced labs</strong> · All three (add, multiply, max/min) are used</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">Covariance Matrix / Correlation</div>
+      <div class="term-def">Shows how features vary together. In this dataset, Python and DataAnalysis genres are most highly correlated — users interested in Python tend to enroll in DataAnalysis courses.</div>
+      <div class="term-usage"><strong>Lab 4</strong> · df[genre_cols].corr() — Python & DataAnalysis = most correlated</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PIPELINES -->
+<section id="pipelines">
+  <div class="section-label">Reference</div>
+  <div class="section-title">Complete Model Comparison</div>
+  <p class="section-desc">Side-by-side comparison of all 5 recommender approaches — know when to use each one.</p>
+
+  <div class="fade-in">
+    <table class="compare-table">
+      <tr>
+        <th>Model</th>
+        <th>Lab</th>
+        <th>Input</th>
+        <th>Key Technique</th>
+        <th>Avg Recs/User</th>
+        <th>RMSE</th>
+        <th>Best For</th>
+      </tr>
+      <tr>
+        <td><strong>User Profile</strong></td>
+        <td><span class="badge badge-teal">Lab 2</span></td>
+        <td>Genre vectors</td>
+        <td>Dot product (profile × genres)</td>
+        <td>61.82</td>
+        <td>N/A</td>
+        <td>Cold-start users, high coverage</td>
+      </tr>
+      <tr>
+        <td><strong>Course Similarity</strong></td>
+        <td><span class="badge badge-gold">Lab 3</span></td>
+        <td>TF-IDF text</td>
+        <td>Cosine sim (threshold=0.6)</td>
+        <td>0.987</td>
+        <td>N/A</td>
+        <td>Precision recommendations, similar content</td>
+      </tr>
+      <tr>
+        <td><strong>Clustering</strong></td>
+        <td><span class="badge badge-rose">Lab 4</span></td>
+        <td>Genre counts → PCA</td>
+        <td>K-Means (K=5)</td>
+        <td>36.59</td>
+        <td>N/A</td>
+        <td>Real-time scale, group-based discovery</td>
+      </tr>
+      <tr>
+        <td><strong>KNN (CF)</strong></td>
+        <td><span class="badge badge-navy">Lab 5</span></td>
+        <td>Rating matrix</td>
+        <td>KNNBasic cosine (Surprise)</td>
+        <td>—</td>
+        <td>0.2063</td>
+        <td>User-behavior similarity, interpretable</td>
+      </tr>
+      <tr>
+        <td><strong>NMF (CF)</strong></td>
+        <td><span class="badge badge-purple">Lab 6</span></td>
+        <td>Rating matrix</td>
+        <td>Matrix factorization (50 epochs)</td>
+        <td>—</td>
+        <td>0.2048</td>
+        <td>Explainable latent topics, slightly better than KNN</td>
+      </tr>
+      <tr>
+        <td><strong>Neural Net (CF)</strong></td>
+        <td><span class="badge badge-green">Lab 7 ★</span></td>
+        <td>User/item IDs → embeddings</td>
+        <td>Dot product embeddings (TF)</td>
+        <td>—</td>
+        <td><strong>0.1534</strong></td>
+        <td>Best accuracy, complex patterns, sufficient data</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<!-- BEST PRACTICES -->
+<section id="bestpractices" style="background:white">
+  <div class="section-label">Best Practices</div>
+  <div class="section-title">Do This. Not That.</div>
+  <p class="section-desc">Hard-won lessons from running all 7 labs — common mistakes and the right way to do things.</p>
+
+  <div class="fade-in">
+    <ul class="bp-list">
+      <li>
+        <span class="bp-icon">⚖️</span>
+        <div><strong>Always scale before PCA and K-Means</strong>
+        Use StandardScaler before any distance-based algorithm. Unscaled genre counts (BackendDev=78 vs Blockchain=4) will dominate cluster assignments unfairly.</div>
+      </li>
+      <li>
+        <span class="bp-icon">📊</span>
+        <div><strong>Use cosine similarity for KNN — not MSD</strong>
+        MSD (mean squared difference) gave RMSE=0.9833. Cosine similarity gave RMSE=0.2063. For sparse binary-style course enrollment data, cosine outperforms MSD dramatically.</div>
+      </li>
+      <li>
+        <span class="bp-icon">🔄</span>
+        <div><strong>Long format → pivot() → fillna(0)</strong>
+        CF models need a wide user-item matrix. The pattern is always: ratings.pivot(index='user', columns='item', values='rating').fillna(0).</div>
+      </li>
+      <li>
+        <span class="bp-icon">🎯</span>
+        <div><strong>Tune your threshold carefully</strong>
+        Content-based models are threshold-sensitive. Lab 2 threshold=10.0 → 61.82 recs/user (high recall). Lab 3 threshold=0.6 → 0.987 recs/user (high precision). Lower threshold = more recs, lower quality.</div>
+      </li>
+      <li>
+        <span class="bp-icon">📐</span>
+        <div><strong>PCA: target >90% explained variance, not a fixed number</strong>
+        Use PCA(n_components=0.9) to auto-select components. For this dataset it returns 9 components. Don't hardcode n_components=9 — data changes.</div>
+      </li>
+      <li>
+        <span class="bp-icon">🔑</span>
+        <div><strong>Use .fit() not .train() for Surprise models</strong>
+        KNNBasic and NMF in scikit-surprise use algo.fit(trainset) — not train(). This follows scikit-learn convention.</div>
+      </li>
+      <li>
+        <span class="bp-icon">🧠</span>
+        <div><strong>Always filter out already-enrolled courses</strong>
+        Before returning recommendations, remove courses the user has already taken. Every lab does this — it's non-negotiable for a useful recommender.</div>
+      </li>
+      <li>
+        <span class="bp-icon">📉</span>
+        <div><strong>Elbow method: look for K in the 0–10 range first</strong>
+        For this dataset the optimal K=5. Don't blindly test K up to 50 — the elbow usually appears early for user genre profiles.</div>
+      </li>
+      <li>
+        <span class="bp-icon">🧬</span>
+        <div><strong>NMF dimensions: A(m×n) = U(m×k) × I(k×n)</strong>
+        Given A=10000×500, k=37: U is 10000×37 (users × latent), I is 37×500 (latent × items). Never reverse this — the reconstruction is U.dot(I).</div>
+      </li>
+      <li>
+        <span class="bp-icon">🚀</span>
+        <div><strong>Neural Net embedding: one-hot → embedding → dense vector</strong>
+        The process is: integer index → Embedding layer → flat dense vector. RecommenderNet outputs a single scalar (predicted rating probability), not an embedding.</div>
+      </li>
+      <li>
+        <span class="bp-icon">🏷️</span>
+        <div><strong>LabelEncoder inputs: rating mode values (for Classification lab)</strong>
+        LabelEncoder takes the rating mode column values, returns encoded integer labels. fit_transform() does both fit and encode in one step.</div>
+      </li>
+      <li>
+        <span class="bp-icon">🔗</span>
+        <div><strong>Python and DataAnalysis are most correlated genres — use it</strong>
+        The correlation matrix shows Python & DataAnalysis move together. Hybrid models should capture this genre co-occurrence signal.</div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- WHEN TO USE -->
+<section id="when-to-use">
+  <div class="section-label">Decision Guide</div>
+  <div class="section-title">When to Apply What</div>
+  <p class="section-desc">Given a scenario, which model should you reach for? Use this guide to choose the right tool.</p>
+
+  <div class="decision-tree fade-in">
+
+    <div class="scenario-card">
+      <div class="scenario-header" style="background:#0d9488">Scenario 1</div>
+      <div class="scenario-body">
+        <p>A brand-new user has just enrolled in <strong>2 courses</strong>. They need recommendations immediately. No history with similar users exists.</p>
+        <div class="scenario-answer" style="background:#ccfbf1;color:#0f766e">
+          ✓ Use <strong>User Profile (Lab 2)</strong> — content-based, works with sparse history
+        </div>
+      </div>
+    </div>
+
+    <div class="scenario-card">
+      <div class="scenario-header" style="background:#f59e0b;color:#1c1c1c">Scenario 2</div>
+      <div class="scenario-body">
+        <p>A user finishes "Machine Learning with Python." You want to recommend the <strong>most similar course</strong> based on course content, not user behavior.</p>
+        <div class="scenario-answer" style="background:#fef3c7;color:#b45309">
+          ✓ Use <strong>Course Similarity (Lab 3)</strong> — TF-IDF + cosine threshold=0.6
+        </div>
+      </div>
+    </div>
+
+    <div class="scenario-card">
+      <div class="scenario-header" style="background:#e11d48">Scenario 3</div>
+      <div class="scenario-body">
+        <p>You need to serve recommendations to <strong>millions of users in real time</strong> with very low latency. Model retraining is expensive.</p>
+        <div class="scenario-answer" style="background:#ffe4e6;color:#be123c">
+          ✓ Use <strong>Clustering (Lab 4)</strong> — precomputed cluster recs, instant lookup
+        </div>
+      </div>
+    </div>
+
+    <div class="scenario-card">
+      <div class="scenario-header" style="background:#2563eb">Scenario 4</div>
+      <div class="scenario-body">
+        <p>You have rich enrollment history for thousands of users and want to find <strong>users who behave similarly</strong> to make recommendations.</p>
+        <div class="scenario-answer" style="background:#dbeafe;color:#1e40af">
+          ✓ Use <strong>KNN (Lab 5)</strong> — user-based CF with cosine similarity
+        </div>
+      </div>
+    </div>
+
+    <div class="scenario-card">
+      <div class="scenario-header" style="background:#7c3aed">Scenario 5</div>
+      <div class="scenario-body">
+        <p>The business wants to understand <strong>WHY</strong> a course is recommended — what hidden topic clusters drive the recommendations.</p>
+        <div class="scenario-answer" style="background:#ede9fe;color:#6d28d9">
+          ✓ Use <strong>NMF (Lab 6)</strong> — interpretable latent factors (topic clusters)
+        </div>
+      </div>
+    </div>
+
+    <div class="scenario-card">
+      <div class="scenario-header" style="background:#059669">Scenario 6</div>
+      <div class="scenario-body">
+        <p>Accuracy is the <strong>top priority</strong>. Compute budget is available. You want the best possible RMSE for the recommendation system.</p>
+        <div class="scenario-answer" style="background:#d1fae5;color:#065f46">
+          ✓ Use <strong>Neural Net Embedding (Lab 7)</strong> — RMSE=0.1534, best of all
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top:3rem" class="fade-in">
+    <h3 style="font-family:'Syne',sans-serif;margin-bottom:1rem">FAQ — Common Confusion Points</h3>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">Why does the course similarity matrix have 1.0 on the diagonal? <span class="accordion-icon">▼</span></div>
+      <div class="accordion-body">Cosine similarity measures the angle between two vectors. When you compare a course to itself, the vectors are identical — the angle is 0°, and cos(0°) = 1.0. This applies to any course compared to itself, which is always the case on the main diagonal.</div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">What's the difference between pivot() and converting to sparse? <span class="accordion-icon">▼</span></div>
+      <div class="accordion-body">pivot() converts long-format data (rows: user, item, rating) to wide format (users as rows, items as columns). This creates a dense matrix with NaN for missing interactions. fillna(0) fills those NaNs. This IS the sparse-to-dense conversion — pivot() is the correct answer for converting long format to a usable matrix.</div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">KNNBasic uses .fit() not .train() — why? <span class="accordion-icon">▼</span></div>
+      <div class="accordion-body">scikit-surprise follows the scikit-learn API convention. All algorithms in Surprise use algo.fit(trainset) to train the model on a Trainset object. The method .train() does not exist in this library. tensorflow() and train_test_split() are also incorrect — train_test_split is a data splitting utility, not a training method.</div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">What does RecommenderNet output — embedding vector or rating? <span class="accordion-icon">▼</span></div>
+      <div class="accordion-body">RecommenderNet outputs a single scalar — a rating estimation (predicted interaction probability between 0 and 1, via sigmoid). The embedding layers internally produce embedding vectors, but the final output of the network is a predicted rating score. When given a user one-hot vector and item one-hot vector, the network returns that estimated rating.</div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">NMF: if A is 10000×500 with k=37, what are U and I dimensions? <span class="accordion-icon">▼</span></div>
+      <div class="accordion-body">A (m×n) = U (m×k) × I (k×n). So: U = 10000×37 (one row per user, k latent columns) and I = 37×500 (k latent rows, one column per item). The reconstruction is simply U.dot(I) to get back to the 10000×500 predicted rating matrix. The answer U(10000×37) and I(37×500) is correct.</div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">What's the optimal number of K-Means clusters for this dataset? <span class="accordion-icon">▼</span></div>
+      <div class="accordion-body">K=5, which falls in the 0–10 range. This was determined by the elbow method — plotting inertia vs. K from 2 to 20, and identifying where the curve bends (the "elbow"). Adding more clusters beyond K=5 gives diminishing improvement. The resulting cluster sizes are: Cluster 4 (13,608), Cluster 1 (9,475), Cluster 0 (5,400), Cluster 3 (4,149), Cluster 2 (1,269).</div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">Which genres are most correlated in the covariance matrix? <span class="accordion-icon">▼</span></div>
+      <div class="accordion-body">Python and DataAnalysis are the most highly correlated genre pair. Users who enroll in Python courses tend to also enroll in DataAnalysis courses. This makes intuitive sense — Python is the primary tool for data analysis tasks. The correlation matrix (df[genre_cols].corr()) shows this pair with the highest off-diagonal value.</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="section-label">Knowledge Check</div>
+  <div class="section-title">Test Your Understanding</div>
+  <p class="section-desc">20 questions covering all labs. Get immediate feedback and explanations. No pressure — this is for learning.</p>
+
+  <div class="quiz-container" id="quizContainer">
+    <div class="quiz-progress">
+      <span id="progressText">Question 1 of 20</span>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:5%"></div></div>
+      <span id="scoreText">Score: 0</span>
+    </div>
+
+    <div class="question-card" id="questionCard">
+      <div class="q-number" id="qNumber">QUESTION 01</div>
+      <div class="q-text" id="qText"></div>
+      <div class="q-code" id="qCode" style="display:none"></div>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="quiz-controls">
+        <span id="qCategory" style="font-family:'DM Mono',monospace;font-size:0.72rem;color:#475569"></span>
+        <button class="btn btn-teal" id="nextBtn" onclick="nextQuestion()" disabled>Next Question →</button>
+      </div>
+    </div>
+
+    <div class="score-card" id="scoreCard">
+      <div class="score-big" id="finalScore"></div>
+      <div class="score-label">out of 20 questions</div>
+      <div class="score-msg" id="finalMsg"></div>
+      <button class="btn btn-teal" onclick="restartQuiz()" style="margin:0 auto;display:block">Retake Quiz →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>IBM ML Capstone Student Reference Hub · Built for <strong style="color:#e2e8f0">Begim Akhunova</strong> · All data sourced from lab notebooks</p>
+  <p style="margin-top:0.5rem"><a href="https://github.com/begimka954/ibm-capstone" target="_blank">github.com/begimka954/ibm-capstone</a> · <a href="#top">Back to top ↑</a></p>
+</footer>
+
+<script>
+// ── QUIZ DATA ──
+const questions = [
+  {
+    q: "Which pandas method converts a long/vertical format ratings DataFrame (user, item, rating columns) into a wide sparse matrix for collaborative filtering?",
+    options: ["fillna()","pivot()","reset_index()","sparseToDense()"],
+    answer: 1,
+    explanation: "pivot() reshapes long-format data into a wide user-item matrix. After pivoting, you use fillna(0) to handle missing interactions. reset_index() flattens a MultiIndex, fillna fills NaN, and sparseToDense() doesn't exist in pandas.",
+    category: "Lab 5 / CF Setup"
+  },
+  {
+    q: "Which method from the KNNBasic class in scikit-surprise is used to train the model on a training set?",
+    options: ["tensorflow()","train_test_split()","train()","fit()"],
+    answer: 3,
+    explanation: "scikit-surprise follows the scikit-learn API — all models use .fit(trainset). The .train() method doesn't exist. train_test_split() splits data but doesn't train. tensorflow() is unrelated.",
+    category: "Lab 5 / KNN"
+  },
+  {
+    q: "Which Python library is specifically designed for building and evaluating recommender systems?",
+    options: ["Pandas","Surprise","Recommender","Numpy"],
+    answer: 1,
+    explanation: "scikit-surprise (imported as 'surprise') is built specifically for recommender systems. It provides KNNBasic, NMF, SVD algorithms and evaluation metrics. Pandas and Numpy are general data libraries.",
+    category: "Lab 5 / Libraries"
+  },
+  {
+    q: "Given a sparse user-item matrix A with dimensions 10,000 × 500 and latent feature dimension k=37, what are the dimensions of U and I after NMF decomposition?",
+    options: ["U(37×500) and I(37×10000)","U(37×10000) and I(500×37)","U(37×500) and I(10000×37)","U(10000×37) and I(37×500)"],
+    answer: 3,
+    explanation: "NMF decomposes A(m×n) into U(m×k) × I(k×n). With m=10000, n=500, k=37: U=10000×37 (users × latent) and I=37×500 (latent × items). Reconstruction: U.dot(I) → 10000×500.",
+    category: "Lab 6 / NMF"
+  },
+  {
+    q: "When RecommenderNet is given a user one-hot vector and an item one-hot vector as inputs, what does it output?",
+    options: ["An embedding layer","A rating vector","A rating estimation","An embedding vector"],
+    answer: 2,
+    explanation: "RecommenderNet outputs a single scalar — the predicted rating (probability of interaction), via sigmoid activation. Internally the model uses embedding layers, but the final Dense(1, activation='sigmoid') output is a rating estimation, not an embedding.",
+    category: "Lab 7 / Neural Net"
+  },
+  {
+    q: "In the Neural Networks lab, what does 'embedding' mean?",
+    options: ["Embedding the one-hot vector into a latent feature space","Transforming a one-hot vector into an embedding vector","Transforming an embedding layer into a one-hot vector","Finding the dot product of the embedding vector and the one-hot vector"],
+    answer: 1,
+    explanation: "Embedding means projecting a sparse high-dimensional one-hot vector into a dense low-dimensional latent space. The Embedding layer maps integer indices to learned dense vectors, capturing semantic relationships between users/items.",
+    category: "Lab 7 / Concepts"
+  },
+  {
+    q: "For the User Profile-based Recommender System, what does each row in the user profile matrix represent?",
+    options: ["Bag of words vector","Course genre vector","User profile vector","Course name vector"],
+    answer: 2,
+    explanation: "Each row represents a user profile vector — a 14-dimensional vector capturing the user's cumulative interest in each course genre. It's computed as the dot product of the user's rating vector and the course genre matrix.",
+    category: "Lab 2 / User Profile"
+  },
+  {
+    q: "For the User Profile-based Recommender System, how is each value in the user profile matrix calculated?",
+    options: ["Dot product of course genre vector × course name vector","Dot product of user profile vector × course similarity scores","Dot product of user profile vector × course genre vector","Dot product of user's course ratings vector × course's associated genres vector"],
+    answer: 3,
+    explanation: "user_profile = user_ratings.dot(course_genres). For each user, multiply their ratings across enrolled courses by the genres of those courses and sum — giving how much they've engaged with each genre.",
+    category: "Lab 2 / User Profile"
+  },
+  {
+    q: "Why are the values along the diagonal equal to 1 in the course similarity matrix?",
+    options: ["Because some courses have similarity 0 with others","Because some courses have similarity 1 with others","Because all pairwise similarities are between 0 and 1","Because the similarity of a course compared to itself is always 1"],
+    answer: 3,
+    explanation: "Cosine similarity of any vector with itself = cos(0°) = 1.0. The diagonal represents each course compared to itself — always perfectly similar. This is a mathematical property, not a coincidence.",
+    category: "Lab 3 / Course Similarity"
+  },
+  {
+    q: "What information does the course similarity matrix (307×307) convey?",
+    options: ["Course recommendations per user","Bag of words similarity between all course pairs","Correlation coefficients between all course pairs","Course genre similarity between all course pairs"],
+    answer: 1,
+    explanation: "The similarity matrix shows BoW/TF-IDF cosine similarity between every pair of courses. Entry [i,j] tells you how similar course i's text content is to course j's text content. It's built from TF-IDF vectors of course titles/descriptions.",
+    category: "Lab 3 / Course Similarity"
+  },
+  {
+    q: "What do the indices (row/column labels) of the course similarity matrix represent?",
+    options: ["User profiles","Genres","Similarity measurements","Courses"],
+    answer: 3,
+    explanation: "Both row and column indices represent individual courses (307 courses → 307×307 matrix). Entry sim_matrix[200][158] is the similarity between course at index 200 (ML with R) and course at index 158 (ML with Python) = 0.6626.",
+    category: "Lab 3 / Course Similarity"
+  },
+  {
+    q: "Given: sim_matrix = sim_df.to_numpy(); sim = sim_matrix[200][158]. What does the output represent?",
+    code: "sim_matrix = sim_df.to_numpy()\nsim = sim_matrix[200][158]\nprint(sim)  # Output: 0.6626",
+    options: ["The course name in row 200, column 158","A similarity matrix with 158 rows and 200 columns","The similarity measurement between courses at index 200 and 158","A similarity matrix with 200 rows and 158 columns"],
+    answer: 2,
+    explanation: "sim_matrix[200][158] accesses the scalar value at row 200, column 158 of the numpy array — which is the cosine similarity between course 200 (ML with R, ML0151EN) and course 158 (ML with Python, ML0101ENv3) = 0.6626.",
+    category: "Lab 3 / Code"
+  },
+  {
+    q: "In the Clustering lab, which K range contains the optimal number of clusters determined by the elbow method?",
+    options: ["0–10","21–30","30+","11–20"],
+    answer: 0,
+    explanation: "The optimal K=5 was found via the elbow method on inertia vs. K plot. K=5 falls in the 0–10 range. Cluster sizes: 13,608 / 9,475 / 5,400 / 4,149 / 1,269.",
+    category: "Lab 4 / Clustering"
+  },
+  {
+    q: "In the Clustering lab, which pair of course genres is most highly correlated according to the covariance/correlation matrix?",
+    options: ["Python and FrontendDev","ComputerVision and DataScience","CloudComputing and BigData","Python and DataAnalysis"],
+    answer: 3,
+    explanation: "Python and DataAnalysis show the highest positive correlation. Users enrolled in Python courses tend to also enroll in DataAnalysis courses — intuitive since Python is the primary data analysis tool.",
+    category: "Lab 4 / EDA"
+  },
+  {
+    q: "Which of the following methods can be used to aggregate two feature vectors in the advanced labs?",
+    options: ["Element-wise addition only","Element-wise multiplication only","Element-wise max/min only","All of the above"],
+    answer: 3,
+    explanation: "All three methods (addition, multiplication, max/min) are valid ways to aggregate two feature vectors. Each captures different interaction patterns. Concatenation is also valid. The choice affects how the model learns feature interactions.",
+    category: "Advanced Labs"
+  },
+  {
+    q: "In the Classification lab, which values are used as input to LabelEncoder()?",
+    options: ["Embedding feature vector","Interaction feature vector","Rating mode","One-hot coding vector"],
+    answer: 2,
+    explanation: "LabelEncoder takes the rating mode values (categorical labels like the rating categories) and encodes them as integers (0, 1, 2...). fit_transform() returns the encoded integer labels.",
+    category: "Classification Lab"
+  },
+  {
+    q: "What does the fit_transform() method in LabelEncoder return?",
+    options: ["An item vector","An embedding feature vector","Encoded labels","Rating modes"],
+    answer: 2,
+    explanation: "LabelEncoder.fit_transform() fits the encoder to the data and returns encoded integer labels in one step. For example: ['low','medium','high'] → [0, 2, 1].",
+    category: "Classification Lab"
+  },
+  {
+    q: "You want to recommend courses to a user who has only enrolled in 1 course. Which model handles this 'cold start' scenario best?",
+    options: ["Neural Network Embedding","KNN Collaborative Filtering","User Profile Content-based","NMF Collaborative Filtering"],
+    answer: 2,
+    explanation: "User Profile (Lab 2) is designed for cold start — it only needs the genres of enrolled courses to build a profile vector, regardless of how few enrollments exist. CF models (KNN, NMF, Neural Net) struggle with sparse users since they rely on finding similar users with enough overlap.",
+    category: "When to Use"
+  },
+  {
+    q: "The average courses recommended per user in Lab 2 (User Profile) is 61.82, while Lab 3 (Course Similarity) only averages 0.987. What explains this difference?",
+    options: ["Lab 3 has fewer courses","Lab 2 uses a much lower recommendation threshold","The similarity threshold=0.6 in Lab 3 is very strict, reducing coverage","Lab 2 uses cosine similarity while Lab 3 uses dot product"],
+    answer: 2,
+    explanation: "Lab 3 uses similarity threshold=0.6 — courses must have >60% content overlap to be recommended. This is very strict for TF-IDF cosine similarity. Many users' enrolled courses have no other courses above this threshold, resulting in near-zero average recommendations.",
+    category: "Analysis"
+  },
+  {
+    q: "What is the correct order of preprocessing steps before applying K-Means to user genre profiles in Lab 4?",
+    options: ["PCA → StandardScaler → K-Means","K-Means → StandardScaler → PCA","StandardScaler → PCA → K-Means","StandardScaler → K-Means → PCA"],
+    answer: 2,
+    explanation: "The correct pipeline is: (1) StandardScaler — normalize features to mean=0, std=1 before any distance calculations; (2) PCA — reduce dimensionality on scaled data; (3) K-Means — cluster on PCA-reduced, scaled features. Scaling BEFORE PCA is critical.",
+    category: "Lab 4 / Pipeline"
+  }
+];
+
+let currentQ = 0;
+let score = 0;
+let answered = false;
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('qNumber').textContent = `QUESTION ${String(currentQ+1).padStart(2,'0')}`;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('qCategory').textContent = q.category;
+
+  const codeEl = document.getElementById('qCode');
+  if (q.code) {
+    codeEl.textContent = q.code;
+    codeEl.style.display = 'block';
+  } else {
+    codeEl.style.display = 'none';
+  }
+
+  const optContainer = document.getElementById('options');
+  optContainer.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  q.options.forEach((opt, i) => {
+    const div = document.createElement('div');
+    div.className = 'option';
+    div.onclick = () => selectAnswer(i);
+    div.innerHTML = `<span class="opt-letter">${letters[i]}</span>${opt}`;
+    optContainer.appendChild(div);
+  });
+
+  document.getElementById('feedback').className = 'feedback';
+  document.getElementById('feedback').innerHTML = '';
+  document.getElementById('nextBtn').disabled = true;
+
+  const pct = ((currentQ+1) / questions.length * 100).toFixed(0);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `Question ${currentQ+1} of ${questions.length}`;
+  document.getElementById('scoreText').textContent = `Score: ${score}`;
+  answered = false;
+}
+
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+
+  const q = questions[currentQ];
+  const opts = document.querySelectorAll('.option');
+
+  opts.forEach(o => o.classList.add('disabled'));
+  opts[idx].classList.add(idx === q.answer ? 'correct' : 'wrong');
+  if (idx !== q.answer) opts[q.answer].classList.add('correct');
+
+  const fb = document.getElementById('feedback');
+  if (idx === q.answer) {
+    score++;
+    fb.className = 'feedback correct show';
+    fb.innerHTML = `✓ Correct! ${q.explanation}`;
+  } else {
+    fb.className = 'feedback wrong show';
+    fb.innerHTML = `✗ Not quite. ${q.explanation}`;
+  }
+
+  document.getElementById('scoreText').textContent = `Score: ${score}`;
+  document.getElementById('nextBtn').disabled = false;
+  document.getElementById('nextBtn').textContent = currentQ < questions.length - 1 ? 'Next Question →' : 'See Results →';
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ >= questions.length) {
+    showScore();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showScore() {
+  document.getElementById('questionCard').style.display = 'none';
+  const sc = document.getElementById('scoreCard');
+  sc.classList.add('show');
+  document.getElementById('finalScore').textContent = `${score}/${questions.length}`;
+
+  const pct = (score / questions.length * 100).toFixed(0);
+  let msg = '';
+  if (pct >= 90) msg = "🏆 Outstanding! You've mastered all 7 labs. You deeply understand the recommender system stack from EDA to Neural Network embeddings.";
+  else if (pct >= 75) msg = "🎯 Great work! Strong understanding across the labs. Review the areas you missed and you'll be fully confident.";
+  else if (pct >= 60) msg = "📚 Good foundation! Revisit the glossary and pipeline sections for the concepts you missed. Focus on the CF and clustering labs.";
+  else msg = "💪 Keep studying! Use the reference sections above. Focus on: when to use each model, the preprocessing pipeline order, and key method names.";
+
+  document.getElementById('finalMsg').textContent = msg;
+}
+
+function restartQuiz() {
+  currentQ = 0; score = 0;
+  document.getElementById('scoreCard').classList.remove('show');
+  document.getElementById('questionCard').style.display = 'block';
+  // Shuffle
+  for (let i = questions.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [questions[i], questions[j]] = [questions[j], questions[i]];
+  }
+  renderQuestion();
+}
+
+// Init quiz
+renderQuestion();
+
+// ── ACCORDION ──
+function toggleAccordion(header) {
+  const body = header.nextElementSibling;
+  const isOpen = body.classList.contains('open');
+  document.querySelectorAll('.accordion-body').forEach(b => b.classList.remove('open'));
+  document.querySelectorAll('.accordion-header').forEach(h => h.classList.remove('open'));
+  if (!isOpen) { body.classList.add('open'); header.classList.add('open'); }
+}
+
+// ── INTERSECTION OBSERVER for fade-in ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// ── ACTIVE NAV ──
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.topnav a[href^="#"]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+</script>
+</body>
+</html>
